@@ -22,6 +22,7 @@ console.log(title);
 console.log(directorName);
 console.log(year);
 console.log(genre);
+console.log(duration);
 console.log(rating);
 console.log(country);
 
@@ -63,13 +64,12 @@ function calculateTotal(...args) {
     summary += num;
   }
 
-  console.log(summary);
   return summary;
 }
 
-calculateTotal(32, 45, 35);
-calculateTotal(39, 30, 92, 402, 429, 137);
-calculateTotal(39, 30, 92, 402, 429, 137, 438, 19373, 463, 6, 79);
+console.log(calculateTotal(32, 45, 35));
+console.log(calculateTotal(39, 30, 92, 402, 429, 137));
+console.log(calculateTotal(39, 30, 92, 402, 429, 137, 438, 19373, 463, 6, 79));
 
 // Завдання 4. Arrow Functions
 const calculateDiscount = (price, discount) => {
@@ -80,8 +80,8 @@ console.log(calculateDiscount(400, 5));
 console.log(calculateDiscount(5000, 13));
 
 const getInitials = (firstName, lastName) => {
-  const name = String(firstName).toLocaleUpperCase();
-  const surname = String(lastName).toLocaleUpperCase();
+  const name = String(firstName).toUpperCase();
+  const surname = String(lastName).toUpperCase();
 
   return `${name[0]}.${surname[0]}.`;
 };
@@ -94,9 +94,7 @@ console.log(createUser('Anna', 23, 'Korosten'));
 console.log(createUser('Misha', 43, 'Kharkiv'));
 
 // Завдання 5. Callback Functions
-function checkTemperature(onHot, onCold) {
-  const temp = Number(prompt('What is the temperature now?'));
-
+function checkTemperature(temp, onHot, onCold) {
   if (temp >= 25) {
     onHot();
   } else {
@@ -111,8 +109,9 @@ function showColdMessage() {
   alert('It`s cold now!');
 }
 
-checkTemperature(showHotMessage, showColdMessage);
+checkTemperature(24, showHotMessage, showColdMessage);
 checkTemperature(
+  35,
   function () {
     alert('Good weather today!');
   },
@@ -121,6 +120,7 @@ checkTemperature(
   }
 );
 checkTemperature(
+  16,
   function () {
     alert('Maybe, it`s very hot');
   },
