@@ -14,7 +14,7 @@ const {
   title,
   director: directorName,
   year,
-  details: { genre, duration, rating },
+  details: { genre, rating },
   country = 'Unknown',
 } = movie;
 
@@ -22,7 +22,6 @@ console.log(title);
 console.log(directorName);
 console.log(year);
 console.log(genre);
-console.log(duration);
 console.log(rating);
 console.log(country);
 
@@ -54,7 +53,9 @@ const order = {
 };
 
 const { id, customer, product, ...additionalInfo } = order;
+console.log(id);
 console.log(customer);
+console.log(product);
 console.log(additionalInfo);
 
 function calculateTotal(...args) {
